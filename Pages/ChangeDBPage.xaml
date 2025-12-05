@@ -1,0 +1,122 @@
+﻿<Page x:Class="sqlWPF.Lists.ChangeDBPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:validators="clr-namespace:sqlWPF.ValidationRules" xmlns:databindingwpf="clr-namespace:sqlWPF"
+      xmlns:local="clr-namespace:sqlWPF.Lists" xmlns:services="clr-namespace:sqlWPF.Service"
+      mc:Ignorable="d" 
+      d:DesignHeight="500" d:DesignWidth="800"
+      Title="ChangeDBPage">
+    <Page.Resources>
+        <services:RolesServices x:Key="gService"/>
+    </Page.Resources>
+
+    <Grid>
+        <StackPanel>
+            <StackPanel>
+                <Label Style="{StaticResource lab}">Логин</Label>
+                <TextBox x:Name="login" Style="{StaticResource TextB}">
+                    <TextBox.Text>
+                        <Binding Path="Login" UpdateSourceTrigger="PropertyChanged">
+                            <Binding.ValidationRules>
+                                <validators:LoginValidation ValidatesOnTargetUpdated="True"/>
+                            </Binding.ValidationRules>
+                        </Binding>
+                    </TextBox.Text>
+                </TextBox>
+                <ItemsControl Style="{StaticResource itemsCon}" ItemsSource="{Binding ElementName=login, Path=(Validation.Errors)}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+            <StackPanel>
+                <Label Style="{StaticResource lab}">Имя</Label>
+                <TextBox x:Name="name" Style="{StaticResource TextB}">
+                    <TextBox.Text>
+                        <Binding Path="Name" UpdateSourceTrigger="PropertyChanged">
+                            <Binding.ValidationRules>
+                                <validators:IsEmptyValidation ValidatesOnTargetUpdated="True"/>
+                            </Binding.ValidationRules>
+                        </Binding>
+                    </TextBox.Text>
+                </TextBox>
+                <ItemsControl Style="{StaticResource itemsCon}" ItemsSource="{Binding ElementName=name, Path=(Validation.Errors)}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+            <StackPanel>
+                <Label Style="{StaticResource lab}">Email</Label>
+                <TextBox x:Name="email" Style="{StaticResource TextB}">
+                    <TextBox.Text>
+                        <Binding Path="Email" UpdateSourceTrigger="PropertyChanged">
+                            <Binding.ValidationRules>
+                                <validators:EmailValidation ValidatesOnTargetUpdated="True"/>
+                            </Binding.ValidationRules>
+                        </Binding>
+                    </TextBox.Text>
+                </TextBox>
+                <ItemsControl Style="{StaticResource itemsCon}" ItemsSource="{Binding ElementName=email, Path=(Validation.Errors)}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+            <StackPanel>
+                <Label Style="{StaticResource lab}">Пароль</Label>
+                <TextBox x:Name="password" Style="{StaticResource TextB}" >
+                    <TextBox.Text>
+                        <Binding Path="Password" UpdateSourceTrigger="PropertyChanged">
+                            <Binding.ValidationRules>
+                                <validators:PasswordValidation ValidatesOnTargetUpdated="True"/>
+                            </Binding.ValidationRules>
+                        </Binding>
+                    </TextBox.Text>
+                </TextBox>
+                <ItemsControl Style="{StaticResource itemsCon}" ItemsSource="{Binding ElementName=password, Path=(Validation.Errors)}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+            <StackPanel>
+                <Label Style="{StaticResource lab}">Дата регистрации</Label>
+                <DatePicker x:Name="createdAt" Style="{StaticResource DateP}">
+                    <DatePicker.SelectedDate>
+                        <Binding Path="CreatedAt" UpdateSourceTrigger="PropertyChanged">
+                            <Binding.ValidationRules>
+                                <validators:DateValidation ValidatesOnTargetUpdated="True"/>
+                            </Binding.ValidationRules>
+                        </Binding>
+                    </DatePicker.SelectedDate>
+                </DatePicker>
+                <ItemsControl Style="{StaticResource itemsCon}" ItemsSource="{Binding ElementName=createdAt, Path=(Validation.Errors)}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+            <Label Style="{StaticResource lab}">Роль</Label>
+            <ComboBox ItemsSource="{Binding Source={StaticResource gService}, Path=Roles}" DisplayMemberPath="Title" SelectedItem="{Binding Role}"  Margin="0,0,0,10"/>
+
+            <StackPanel>
+                <Button Click="save">Сохранить в БД</Button>
+                <Button Click="back">Назад</Button>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+
+</Page>

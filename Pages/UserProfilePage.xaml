@@ -1,0 +1,130 @@
+﻿<Page x:Class="sqlWPF.Pages.UserProfilePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+         xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+      xmlns:local="clr-namespace:sqlWPF.Pages" xmlns:validators="clr-namespace:sqlWPF.ValidationRules"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Background="AliceBlue"
+      Title="UserProfilePage">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="250"></RowDefinition>
+            <RowDefinition></RowDefinition>
+
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition></ColumnDefinition>
+            <ColumnDefinition></ColumnDefinition>
+            <ColumnDefinition></ColumnDefinition>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Orientation="Vertical">
+            <Image Grid.Column="0" Grid.Row="0" Height="200" Width="200" Source="{Binding AvatarUrl}"></Image>
+            <Button Content="Выбрать фото" Click="selectPhoto"></Button>
+            
+        </StackPanel>
+        <StackPanel Orientation="Vertical" Grid.Row="0" Grid.Column="1">
+            
+            <Label Style="{StaticResource lab}">Номер телефона</Label>
+            <TextBox x:Name="PhoneTextBox" Style="{StaticResource TextB}">
+                <TextBox.Text>
+                    <Binding Path="Phone" UpdateSourceTrigger="PropertyChanged">
+                        <Binding.ValidationRules>
+                            <validators:NumberValidation ValidatesOnTargetUpdated="True"/>
+                        </Binding.ValidationRules>
+                    </Binding>
+                </TextBox.Text>
+            </TextBox>
+
+            <ItemsControl Foreground="Red" FontSize="12" ItemsSource="{Binding ElementName=PhoneTextBox, Path=(Validation.Errors)}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <Label Style="{StaticResource lab}" Content="Дата рождения" ></Label>
+            <DatePicker x:Name="date"  AutomationProperties.Name=" " materialDesign:HintAssist.Hint="Дата рождения">
+                <DatePicker.SelectedDate>
+                    <Binding Path="Birthday" UpdateSourceTrigger="PropertyChanged">
+                        <Binding.ValidationRules>
+                            <validators:BirthdayValidation ValidatesOnTargetUpdated="True"/>
+                        </Binding.ValidationRules>
+                    </Binding>
+                </DatePicker.SelectedDate>
+            </DatePicker>
+
+            <ItemsControl Foreground="Red" FontSize="12" ItemsSource="{Binding ElementName=date, Path=(Validation.Errors)}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+        </StackPanel>
+
+        <StackPanel Orientation="Vertical" Grid.Column="0" Grid.RowSpan="2" Grid.Row="1">
+            <Label Content="Описание"/>
+        <TextBox x:Name="BioTextBox" Style="{StaticResource TextB}"  Height="150" HorizontalAlignment="Left" Width="265" VerticalAlignment="Top"> 
+            <TextBox.Text>
+                    <Binding Path="Bio" UpdateSourceTrigger="PropertyChanged">
+                    <Binding.ValidationRules>
+                        
+                    </Binding.ValidationRules>
+                </Binding>
+            </TextBox.Text>
+        </TextBox>
+
+        <ItemsControl Foreground="Red" FontSize="12"  ItemsSource="{Binding ElementName=BioTextBox, Path=(Validation.Errors)}" HorizontalAlignment="Right">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        </StackPanel>
+
+        <ListView x:Name="listGroups" ItemsSource="{Binding UserInterestGroupes, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource MaterialDesignCardsListBox}" Grid.Column="2" Grid.Row="0" Margin="5,0,0,0" SelectionChanged="ListView_SelectionChanged">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="ID: " Style="{StaticResource textBlock}"/>
+                            <TextBlock Text = "{Binding Group.Id}" Style = "{StaticResource textBlock}"/>
+                        </StackPanel>
+                        <StackPanel >
+                            <TextBlock Text="Название: " Style="{StaticResource textBlock}"/>
+                            <TextBlock Text="{Binding Group.Title}" Style="{StaticResource textBlock}"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="Описание: " Style="{StaticResource textBlock}"/>
+                            <TextBlock Text="{Binding Group.Description}" Style="{StaticResource textBlock}"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="Дата вступления: " Style="{StaticResource textBlock}"/>
+                            <TextBlock Text="{Binding JoinedAt, StringFormat='{}{0:dd.MM.yyyy}'}" Style="{StaticResource textBlock}"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="Модератор: " Style="{StaticResource textBlock}"/>
+                            <TextBlock Text="{Binding IsModerator}" Style="{StaticResource textBlock}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <StackPanel Orientation="Vertical" Grid.Row="1" Grid.Column="2">
+            <Button Content="Сохранить" Click="save"></Button>
+            <Button Content="Запись в группу интересов" Click="userToGroup" Margin="0,10,0,10"></Button>
+            <Button Content="Назад" Click="goBack" ></Button>
+        </StackPanel>
+
+    </Grid>
+</Page>

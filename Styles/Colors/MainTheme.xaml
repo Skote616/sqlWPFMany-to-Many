@@ -1,0 +1,21 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="BackColor" Color="#F5FAFB"/>
+    <SolidColorBrush x:Key="MainCards" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="ButtonBackground" Color="#33B8B1"/>
+    <SolidColorBrush x:Key="DeleteBut" Color="#E65A4F"/>
+    <SolidColorBrush x:Key="Zagol" Color="#2E3B4E"/>
+    <SolidColorBrush x:Key="Text" Color="#444B54"/>
+    <SolidColorBrush x:Key="Hints" Color="#6E7A89"/>
+    <SolidColorBrush x:Key="EnterLine" Color="#F0F6F8"/>
+    <SolidColorBrush x:Key="Accent" Color="#3A9AD9"/>
+    <SolidColorBrush x:Key="ValidBack" Color="#FFE8E8"/>
+    <SolidColorBrush x:Key="ValidText" Color="#D93025"/>
+    <SolidColorBrush x:Key="Gran" Color="#3C4D55"/>
+    <!--<SolidColorBrush x:Key="ButtonHover" Color="DarkCyan"/>
+ <SolidColorBrush x:Key="ButtonPressed" Color="White"/>
+ <SolidColorBrush x:Key="ButtonForeground" Color="Gray"/>
+ <SolidColorBrush x:Key="PageBack" Color="#1E1E1E"/>
+ <SolidColorBrush x:Key="LabelCol" Color="White"/>-->
+    
+</ResourceDictionary>

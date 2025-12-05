@@ -1,0 +1,76 @@
+﻿<Page x:Class="sqlWPF.Pages.UserToGroupPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:sqlWPF.Pages" xmlns:data="clr-namespace:sqlWPF.Data" xmlns:validators="clr-namespace:sqlWPF.ValidationRules" d:DataContext="{d:DesignInstance Type=data:User}"
+      mc:Ignorable="d" 
+       
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="UserToGroupPage">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition></ColumnDefinition>
+            <ColumnDefinition></ColumnDefinition>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"></RowDefinition>
+            <RowDefinition></RowDefinition>
+        </Grid.RowDefinitions>
+
+        <Button Click="back">Назад</Button>
+        <Label Style="{StaticResource lab}" FontSize="24" Grid.Column="1">Группы интересов:</Label>
+
+        <ListView ItemsSource="{Binding service.Groups, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource MaterialDesignCardsListBox}" Grid.Row="1"  SelectedItem="{Binding group}" Grid.Column="1">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="ID: " Style="{StaticResource textBlock}"/>
+                            <TextBlock Text = "{Binding Id}" Style = "{StaticResource textBlock}"/>
+                        </StackPanel>
+                        <StackPanel >
+                            <TextBlock Text="Название: " Style="{StaticResource textBlock}"/>
+                            <TextBlock Text="{Binding Title}" Style="{StaticResource textBlock}"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="Описание: " Style="{StaticResource textBlock}"/>
+                            <TextBlock Text="{Binding Description}" Style="{StaticResource textBlock}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <StackPanel Grid.Row="1" Grid.Column="0">
+            <Label Style="{StaticResource lab}" FontSize="24">Пользователь:</Label>
+            <Label Style="{StaticResource lab}" Content="{Binding user.Login}"></Label>
+            <Label Style="{StaticResource lab}" Content="{Binding user.Name}"></Label>
+            <Label Style="{StaticResource lab}" Content="{Binding user.Email}"></Label>
+
+            <Label Style="{StaticResource lab}" Content="Дата вступления" Margin="5,0,0,0"></Label>
+            
+            <DatePicker x:Name="date"  AutomationProperties.Name=" ">
+                <DatePicker.SelectedDate>
+                    <Binding Path="userInterestGroup.JoinedAt" UpdateSourceTrigger="PropertyChanged">
+                        <Binding.ValidationRules>
+                            <validators:JoinedAtValidation ValidatesOnTargetUpdated="True"/>
+                        </Binding.ValidationRules>
+                    </Binding>
+                </DatePicker.SelectedDate>
+            </DatePicker>
+
+            <ItemsControl Foreground="Red" FontSize="12" ItemsSource="{Binding ElementName=date, Path=(Validation.Errors)}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            
+            <CheckBox Content="Модератор" Style="{StaticResource MaterialDesignCheckBox}"  Margin="0,10,0,10" FontSize="14" x:Name="ModeratorCheckBox"></CheckBox>
+            <Button Click="save">Сохранить</Button>
+        </StackPanel>
+    </Grid>
+</Page>

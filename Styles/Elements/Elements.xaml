@@ -1,0 +1,68 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Style TargetType="Grid" x:Key="Gridst" >
+        <Setter Property="Background" Value="{DynamicResource BackColor}"/>
+        <Setter Property="Margin" Value="0,30,0,0"/>
+    </Style>
+
+    <Style TargetType="StackPanel" x:Key="Stack" >
+        <Setter Property="Background" Value="{DynamicResource MainCards}"/>
+        <Setter Property="Margin" Value="5"/>
+    </Style>
+
+    <Style TargetType="TextBox" x:Key="TextB">
+        <Setter Property="Background" Value="{DynamicResource EnterLine}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Text}"/>
+        <Setter Property="AutomationProperties.Name" Value="{Binding RelativeSource={RelativeSource Self}, Path=Name}"/>
+    </Style>
+
+    <Style TargetType="TextBlock" x:Key="textBlock" >
+        <Setter Property="Background" Value="{DynamicResource EnterLine}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Text}"/>
+        <Setter Property="AutomationProperties.Name" Value="{Binding RelativeSource={RelativeSource Self}, Path=Name}"/>
+    </Style>
+
+    <Style TargetType="DatePicker" x:Key="DateP" >
+        <Setter Property="Background" Value="{DynamicResource EnterLine}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Text}"/>
+        <Setter Property="AutomationProperties.Name" Value="{Binding RelativeSource={RelativeSource Self}, Path=Name}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource Gran}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+
+
+    <Style TargetType="ListBox" x:Key="List">
+        <Setter Property="Margin" Value="0,10,0,0"/>
+        <Setter Property="Height" Value="450"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="Background" Value="{DynamicResource MainCards}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Gran}"/>
+    </Style>
+
+
+    <Style TargetType="WrapPanel" x:Key="wrap">
+        <Setter Property="Orientation" Value="Horizontal"/>
+        <Setter Property="Background" Value="{DynamicResource MainCards}"/>
+    </Style>
+
+    <Style TargetType="ItemsControl" x:Key="itemsCon">
+        <Setter Property="Background" Value="{DynamicResource ValidBack}"/>
+        <Setter Property="Foreground" Value="{DynamicResource ValidText}"/>
+        <Setter Property="FontSize" Value="12"/>
+    </Style>
+
+    <Style TargetType="StackPanel" x:Key="StackOri">
+        <Setter Property="Orientation" Value="Horizontal"/>
+        <Setter Property="Background" Value="{DynamicResource MainCards}"/>
+    </Style>
+
+    <Style TargetType="Label" x:Key="lab">
+        <Setter Property="Foreground" Value="{DynamicResource Zagol}"/>
+    </Style>
+
+    <Style TargetType="Label" x:Key="labelBig">
+        <Setter Property="Foreground" Value="{DynamicResource Zagol}"/>
+        <Setter Property="FontSize" Value="24"/>
+    </Style>
+</ResourceDictionary>
